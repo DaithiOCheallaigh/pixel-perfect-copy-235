@@ -1,7 +1,7 @@
 import { aftercare, monthlyLabel, segments, tiers, bespokeFrom, addOnCatalogue, addOnPriceLabel, carePlans, careTerms, addOns, entry, terms, eur, priceLabel, BUSINESS_BASE_PAGES, BUSINESS_MAX_PAGES, BUSINESS_PER_PAGE, businessOption, refreshNotes, vatFootnote, CONTACT_EMAIL, CALENDLY_URL } from "../src/data/pricing";
 import { writeFileSync } from "node:fs";
 import { projects } from "../src/data/projects";
-import { YEARS_EXPERIENCE, CV_URL, PORTFOLIO_EMAIL, LINKEDIN_URL } from "../src/data/profile";
+import { YEARS_EXPERIENCE, PORTFOLIO_EMAIL, LINKEDIN_URL } from "../src/data/profile";
 
 const BASE_URL = "https://www.lacunadigital.io";
 
@@ -23,7 +23,7 @@ export function buildPortfolioLlms() {
 - [About](${BASE_URL}/about)
 - [Skills](${BASE_URL}/skills)
 - [AI Design Process](${BASE_URL}/ai-design-process)
-- [CV (PDF)](${BASE_URL}${CV_URL})
+- CV: available from the "Download CV" button on ${BASE_URL} (email required)
 
 ## Case studies
 

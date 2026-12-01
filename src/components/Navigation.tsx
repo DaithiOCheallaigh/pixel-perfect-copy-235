@@ -4,6 +4,7 @@ import { useState } from "react";
 import ThemeToggle from "./ThemeToggle";
 import { ShineBorder } from "./ui/shine-border";
 import avatarImg from "@/assets/avatar.jpeg";
+import { CvDownloadButton } from "@/components/CvDownloadGate";
 
 const Navigation = ({ visible }: { visible: boolean }) => {
   const location = useLocation();
@@ -52,14 +53,9 @@ const Navigation = ({ visible }: { visible: boolean }) => {
             </Link>
           ))}
           <ThemeToggle />
-          <a
-            href="/docs/DavidKelly_CV_2026.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group inline-flex items-center gap-1.5 rounded-sm bg-primary px-5 py-2 text-sm font-semibold text-primary-foreground transition-all hover:gap-2.5"
-          >
+          <CvDownloadButton className="group inline-flex items-center gap-1.5 rounded-sm bg-primary px-5 py-2 text-sm font-semibold text-primary-foreground transition-all hover:gap-2.5">
             Download CV <span>↓</span>
-          </a>
+          </CvDownloadButton>
         </nav>
 
         <div className="flex items-center gap-3 md:hidden">
@@ -94,15 +90,12 @@ const Navigation = ({ visible }: { visible: boolean }) => {
               {link.label}
             </Link>
           ))}
-          <a
-            href="/docs/DavidKelly_CV_2026.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => setMobileOpen(false)}
+          <CvDownloadButton
+            onNavigate={() => setMobileOpen(false)}
             className="inline-flex items-center gap-2 text-lg font-semibold text-primary"
           >
             Download CV ↓
-          </a>
+          </CvDownloadButton>
         </nav>
       </motion.div>
     </motion.header>

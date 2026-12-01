@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /showcase/admin
+Disallow: /docs/
 
 Sitemap: https://www.lacunadigital.io/sitemap.xml

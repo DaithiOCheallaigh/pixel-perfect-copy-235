@@ -8,6 +8,7 @@ import HiringCTA from "../components/HiringCTA";
 import { caseStudyPath } from "../data/caseStudies";
 import { ShineBorder } from "../components/ui/shine-border";
 import { SEO } from "../components/SEO";
+import { CvDownloadButton } from "@/components/CvDownloadGate";
 
 const VaporType = lazy(() => import("@/components/react-bits/vapor-type"));
 const HoverPreview = lazy(() => import("@/components/react-bits/hover-preview"));
@@ -172,14 +173,9 @@ const Index = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.6, duration: 0.8, ease }}
           >
-            <a
-              href="/docs/DavidKelly_CV_2026.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-lg bg-foreground px-8 py-3 text-sm font-semibold text-background transition-all hover:opacity-90"
-            >
+            <CvDownloadButton className="inline-flex items-center gap-2 rounded-lg bg-foreground px-8 py-3 text-sm font-semibold text-background transition-all hover:opacity-90">
               ↓ Download my CV
-            </a>
+            </CvDownloadButton>
             <Link
               to="/work"
               className="group relative inline-flex items-center gap-2 overflow-hidden rounded-lg border border-border px-8 py-3 text-sm font-semibold text-foreground transition-all hover:gap-3"
