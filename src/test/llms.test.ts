@@ -19,8 +19,9 @@ describe("split AI discovery documents", () => {
     expect(buildPortfolioLlms()).not.toMatch(/Lacuna Digital/);
   });
 
-  it("includes the Elsevier case study", () => {
-    expect(buildPortfolioLlms()).toContain("MedEd Workspace (Elsevier)");
+  it("omits the hidden Elsevier case study", () => {
+    expect(buildPortfolioLlms()).not.toMatch(/Elsevier|MedEd|\/work\/spark/);
+    expect(buildServicesLlms()).not.toMatch(/MedEd|\/work\/spark/);
   });
 
   it("does not shadow the services route with a physical directory", () => {

@@ -10,7 +10,7 @@ const BlurHighlight = lazy(() => import("@/components/react-bits/blur-highlight"
 
 const INTRO: { text: string; bits: string[] }[] = [
   { text: "I'm a senior product designer based in Dublin with over 10 years of experience across SaaS platforms, native apps and design systems.", bits: ["over 10 years", "design systems"] },
-  { text: "Most recently I designed MedEd Workspace for Elsevier, a two-sided study and faculty product built on their Leyden design system, and three internal enterprise tools for Marsh on CORE, a component library I built and documented in Storybook. Before that I spent several years at TripAdmit taking TipDirect from a pivot idea to a tipping platform used by 10,000 guides a day.", bits: ["MedEd Workspace for Elsevier", "10,000 guides a day"] },
+  { text: "Most recently I designed three internal enterprise tools for Marsh on CORE, a component library I built and documented in Storybook, and rebranded that system across 60+ components. Before that I spent several years at TripAdmit taking TipDirect from a pivot idea to a tipping platform used by 10,000 guides a day.", bits: ["three internal enterprise tools for Marsh", "10,000 guides a day"] },
   { text: "I work close to engineering: spec-driven design, Figma MCP and AI-assisted prototyping mean I hand over components rather than pictures of components.", bits: ["components rather than pictures of components"] },
 ];
 const MARK_CLASS = "rounded-sm px-1 text-primary-foreground";

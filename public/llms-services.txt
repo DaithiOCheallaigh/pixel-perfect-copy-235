@@ -65,7 +65,6 @@ Industry pages (Kitchens & Joinery, Clinics & Practices, Salons & Barbers, Tours
 
 - [Marsh Design System](https://www.lacunadigital.io/work/marsh-design-system)
 - [Marsh Internal Tooling](https://www.lacunadigital.io/work/marsh-internal-tooling)
-- [MedEd Workspace](https://www.lacunadigital.io/work/spark): password-protected portfolio case study.
 - [TripAdmit white-label](https://www.lacunadigital.io/case/whitelabel)
 - [TipDirect tipping](https://www.lacunadigital.io/case/digital-tipping)
 - [AI-assisted reviews](https://www.lacunadigital.io/case/ai-reviews)

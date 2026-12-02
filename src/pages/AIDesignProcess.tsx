@@ -278,10 +278,10 @@ const AIDesignProcess = () => {
                 Marsh Internal Tooling →
               </Link>
               <Link
-                to="/work/spark"
+                to="/work/marsh-design-system"
                 className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-6 py-3 text-sm font-semibold text-primary transition-colors hover:bg-primary/20"
               >
-                Elsevier MedEd Workspace →
+                Marsh Design System Rebrand →
               </Link>
             </div>
           </ScrollReveal>

@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, Navigate } from 'react-router-dom';
 import { LockKeyhole, ArrowLeft, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -10,7 +10,8 @@ import { imgDims } from '@/data/imageDimensions';
 import { PORTFOLIO_EMAIL } from '@/data/profile';
 import { projects } from '@/data/projects';
 
-const timeline = projects.find(p => p.id === 'spark')?.timeline;
+const sparkProject = projects.find(p => p.id === 'spark');
+const timeline = sparkProject?.timeline;
 const eyebrow = `Elsevier · Contract UI/UX Designer · ${timeline && /\d/.test(timeline) ? timeline : '2025–2026'}`;
 const tags = ['Healthcare Education', 'Design Systems', 'AI Workflow'];
 const inside = [
@@ -25,6 +26,12 @@ const accessHref = `mailto:${PORTFOLIO_EMAIL}?subject=${encodeURIComponent('MedE
 const storageKey = 'spark-project-access';
 
 export default function SparkPasswordGate({ children }: { children: ReactNode }) {
+  // Temporary takedown: while the project is hidden every spark route redirects to /work.
+  if (sparkProject?.hidden) return <Navigate to="/work" replace />;
+  return <SparkGate>{children}</SparkGate>;
+}
+
+function SparkGate({ children }: { children: ReactNode }) {
   const [authorized, setAuthorized] = useState(false);
   const [checking, setChecking] = useState(true);
   const [password, setPassword] = useState('');

@@ -50,7 +50,7 @@ const POSTS: Post[] = [
   { id: "benefits-digital-agency", title: "The Benefits of Using A Digital Agency", date: "November 19, 2024", readTime: "6 min read", image: "/images/blog/benefits-digital-agency.webp" },
 ];
 
-const WORK = ["spark", "marsh-internal-tooling", "marsh-design-system", "digital-tipping"]
+const WORK = ["marsh-internal-tooling", "marsh-design-system", "digital-tipping", "ai-reviews"]
   .map((id) => projects.find((p) => p.id === id))
   .filter((p): p is Project => Boolean(p));
 

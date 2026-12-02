@@ -13,7 +13,6 @@
 
 ## Case studies
 
-- [MedEd Workspace (Elsevier)](https://www.lacunadigital.io/work/spark): password-protected
 - [Marsh Internal Tooling](https://www.lacunadigital.io/work/marsh-internal-tooling)
 - [Marsh Design System Rebrand](https://www.lacunadigital.io/work/marsh-design-system)
 - [AI Assisted Reviews](https://www.lacunadigital.io/case/ai-reviews)

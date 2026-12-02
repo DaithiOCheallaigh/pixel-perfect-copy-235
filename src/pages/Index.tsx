@@ -41,21 +41,20 @@ type FeaturedCard = {
 
 const featured: FeaturedCard[] = [
   {
-    to: caseStudyPath("spark"),
-    image: "/images/work/spark-pill.webp",
-    alt: "MedEd Workspace for Elsevier",
-    title: "A two-sided learning product for nursing and health-science students and their faculty",
-    tags: ["Healthcare Education", "Design Systems", "AI Workflow"],
-    body: "Contract UI/UX design on Elsevier's Leyden design system: student self-study with AI coaching and exam readiness, plus an LMS companion for faculty.",
-    locked: true,
-  },
-  {
     to: "/work/marsh-internal-tooling",
     image: "/images/work/marsh-core.webp",
     alt: "Marsh Internal Tooling",
     title: "Three enterprise tools and one design system, shipped in parallel",
     tags: ["Product Design", "Design Systems", "AI Workflow"],
     body: "Colleague Profile, Client Milestones and a Notifications Hub for Marsh, built on CORE, a token-based component library documented in Storybook, with a Claude + Figma MCP workflow.",
+  },
+  {
+    to: "/work/marsh-design-system",
+    image: "/images/work/marsh-design-system.webp",
+    alt: "Marsh Design System Rebrand",
+    title: "Rebranding an enterprise design system with an AI-first workflow",
+    tags: ["Design Systems", "Brand Implementation", "AI Workflow"],
+    body: "A full rebrand of CORE, Marsh's token-based component library: 60+ components updated in Figma, documented in Storybook and shipped to GitHub ahead of the official brand launch.",
   },
   {
     to: "/case/ai-reviews",
@@ -76,8 +75,8 @@ const ease = [0.16, 1, 0.3, 1] as const;
 const TARGET_CLASS =
   "font-semibold text-foreground underline decoration-primary/50 underline-offset-4 transition-colors hover:text-primary hover:decoration-primary";
 const HERO_TARGETS = [
-  { text: "MedEd Workspace for Elsevier", ...featured[0] },
-  { text: "three internal tools and the CORE design system for Marsh", ...featured[1] },
+  { text: "three internal tools for Marsh", ...featured[0] },
+  { text: "the CORE design system rebrand", ...featured[1] },
   { text: "TipDirect's tipping platform", ...featured[2] },
 ];
 
@@ -133,7 +132,7 @@ const Index = () => {
   const isDark = useIsDark();
   return (
     <main>
-      <SEO title="Home" description="Dave Kelly is a senior product designer in Dublin with over 10 years designing SaaS platforms, mobile apps and design systems for Marsh, Elsevier and TipDirect." />
+      <SEO title="Home" description="Dave Kelly is a senior product designer in Dublin with over 10 years designing SaaS platforms, mobile apps and design systems for Marsh and TipDirect." />
       {/* Hero */}
       <section className="relative min-h-screen overflow-hidden bg-[hsl(40,10%,97%)] dark:bg-background px-6 pt-24 md:px-12 lg:px-24">
         <div className="pointer-events-none absolute inset-0 grid-background opacity-50" />
