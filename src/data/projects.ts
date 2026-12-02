@@ -26,8 +26,6 @@ export interface Project {
   comingSoon?: boolean;
   /** Shown on /work and in next-project links; defaults to true. Unlisted case-study routes stay live. */
   listed?: boolean;
-  /** Temporary takedown: excluded everywhere `listed: false` excludes it, AND its routes redirect to /work. Flip to false to restore. */
-  hidden?: boolean;
   client?: string;
   clientLogo?: string;
   researchFindings?: string[];
@@ -116,7 +114,7 @@ export interface CaseImageEntry {
 export const projects: Project[] = [
   {
     id: "spark",
-    listed: false, hidden: true,
+    listed: false,
     tools: ["claude","figma:Figma (incl. MCP)","confluence","jira"],
     title: "MedEd Workspace",
     subtitle: "A self-guided study companion for nursing and health-sciences students, and an LMS-companion for faculty",

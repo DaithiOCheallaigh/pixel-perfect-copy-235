@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
-import { Link, Navigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { LockKeyhole, ArrowLeft, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -26,12 +26,6 @@ const accessHref = `mailto:${PORTFOLIO_EMAIL}?subject=${encodeURIComponent('MedE
 const storageKey = 'spark-project-access';
 
 export default function SparkPasswordGate({ children }: { children: ReactNode }) {
-  // Temporary takedown: while the project is hidden every spark route redirects to /work.
-  if (sparkProject?.hidden) return <Navigate to="/work" replace />;
-  return <SparkGate>{children}</SparkGate>;
-}
-
-function SparkGate({ children }: { children: ReactNode }) {
   const [authorized, setAuthorized] = useState(false);
   const [checking, setChecking] = useState(true);
   const [password, setPassword] = useState('');

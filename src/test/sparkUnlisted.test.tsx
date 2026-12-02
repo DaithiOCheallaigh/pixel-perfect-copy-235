@@ -10,9 +10,9 @@ vi.mock("@/integrations/supabase/client", () => ({
 import SparkPasswordGate from "@/components/SparkPasswordGate";
 import { projects } from "@/data/projects";
 
-describe("MedEd Workspace takedown", () => {
-  it("redirects /work/spark to /work while the project is hidden", () => {
-    expect(projects.find((p) => p.id === "spark")?.hidden).toBe(true);
+describe("MedEd Workspace while unlisted", () => {
+  it("still renders the password gate at /work/spark", async () => {
+    expect(projects.find((p) => p.id === "spark")?.listed).toBe(false);
     render(
       <HelmetProvider>
         <MemoryRouter initialEntries={["/work/spark"]}>
@@ -23,8 +23,8 @@ describe("MedEd Workspace takedown", () => {
         </MemoryRouter>
       </HelmetProvider>,
     );
-    expect(screen.getByText("Work index")).toBeInTheDocument();
+    expect(await screen.findByLabelText(/password/i)).toBeInTheDocument();
+    expect(screen.queryByText("Work index")).not.toBeInTheDocument();
     expect(screen.queryByText("Secret case study")).not.toBeInTheDocument();
-    expect(screen.queryByLabelText(/password/i)).not.toBeInTheDocument();
   });
 });

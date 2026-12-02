@@ -9,10 +9,9 @@ describe("portfolio catalogue", () => {
     expect(listed).toEqual(["marsh-internal-tooling", "marsh-design-system", "ai-reviews", "digital-tipping", "admin-dashboard", "tipdirect-app", "whitelabel"]);
   });
 
-  it("keeps the MedEd Workspace case study hidden for now", () => {
+  it("keeps the MedEd Workspace case study unlisted for now", () => {
     const spark = projects.find((p) => p.id === "spark");
     expect(spark?.listed).toBe(false);
-    expect(spark?.hidden).toBe(true);
   });
 
   it("keeps unlisted case studies in the catalogue so their routes work", () => {
