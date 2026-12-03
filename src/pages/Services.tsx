@@ -1,8 +1,10 @@
 import { hubMeta } from "@/data/routeMeta";
 import { SEO } from "@/components/SEO";
-import { useEffect, useState, useRef, lazy, Suspense, useSyncExternalStore } from "react";
+import { useEffect, useState, useRef, useSyncExternalStore } from "react";
+import { SafeSuspense } from "@/components/SafeSuspense";
+import { lazyWithRetry } from "@/lib/lazyRetry";
 
-const ElasticLettering = lazy(() => import("@/components/react-bits/elastic-lettering"));
+const ElasticLettering = lazyWithRetry(() => import("@/components/react-bits/elastic-lettering"));
 import HeroBackdrop from "@/components/services/HeroBackdrop";
 
 const HERO_H1_CLASS = "mt-6 max-w-4xl text-4xl font-bold leading-[1.1] tracking-tight md:text-6xl lg:text-7xl";
@@ -242,7 +244,7 @@ const Services = () => {
             <span className="font-mono-label text-muted-foreground">
               LACUNA DIGITAL — WEB DESIGN
             </span>
-            <Suspense fallback={STATIC_HERO_H1}>
+            <SafeSuspense fallback={STATIC_HERO_H1} name="ElasticLettering">
               <h1 className={HERO_H1_CLASS}>
                 <ElasticLettering
                   as="span"
@@ -257,7 +259,7 @@ const Services = () => {
                   {...elasticProps}
                 />
               </h1>
-            </Suspense>
+            </SafeSuspense>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-foreground/90">
               Designed and built by a senior product designer in Dublin. Fixed price, launch date in writing, and looked after once it's live if you want it to be.
             </p>

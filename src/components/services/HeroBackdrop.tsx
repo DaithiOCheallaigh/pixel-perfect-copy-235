@@ -1,8 +1,10 @@
-import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { SafeSuspense } from "@/components/SafeSuspense";
+import { lazyWithRetry } from "@/lib/lazyRetry";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { canRunWebGLHero, governorResetLast, governorStep, initialGovernorState } from "@/lib/webgl-capability";
 
-const VoxelArc = lazy(() => import("@/components/react-bits/voxel-arc").then((m) => ({ default: m.VoxelArc })));
+const VoxelArc = lazyWithRetry(() => import("@/components/react-bits/voxel-arc").then((m) => ({ default: m.VoxelArc })));
 
 /** CSS-only arc glow approximating the VoxelArc horizon. Always rendered beneath the canvas. */
 function ArcGlowFallback() {
@@ -91,9 +93,9 @@ export default function HeroBackdrop() {
       <ArcGlowFallback />
       {mounted && !degraded && (
         <div ref={arcRef} className="absolute inset-0">
-          <Suspense fallback={null}>
+          <SafeSuspense fallback={null} name="VoxelArc">
             <VoxelArc className="absolute inset-0 h-full min-h-0" color="#CE3BB6" accentColor="#FFD6F8" horizon={0.5} curvature={0.8} haze={0.25} brightness={0.9} glow={1} bloom={0.4} grain={0.15} speed={0.3} interactive={false} dpr={isMobile ? 1 : 1.5} />
-          </Suspense>
+          </SafeSuspense>
         </div>
       )}
     </>

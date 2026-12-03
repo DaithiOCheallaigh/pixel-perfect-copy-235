@@ -1,7 +1,9 @@
-import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { SafeSuspense } from "@/components/SafeSuspense";
+import { lazyWithRetry } from "@/lib/lazyRetry";
 import { canRunWebGLHero } from "@/lib/webgl-capability";
 
-const Mosaic = lazy(() => import("@/components/react-bits/mosaic"));
+const Mosaic = lazyWithRetry(() => import("@/components/react-bits/mosaic"));
 
 /** Brand pinks for the Mosaic waves (the hero VoxelArc uses the same magenta). */
 export const MOSAIC_COLORS = { color1: "#CE3BB6", color2: "#7A2E9E", color3: "#FFB3E6" } as const;
@@ -55,9 +57,9 @@ export const MosaicBackdrop = ({ gradient = POPUP_GRADIENT, pixelSize = 14, wave
     <div ref={ref} aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden" data-testid={testId} data-shader={shader ? "on" : "off"}>
       <div className="absolute inset-0" style={{ background: GLOW }} />
       {shader ? (
-        <Suspense fallback={null}>
+        <SafeSuspense fallback={null} name="Mosaic">
           <Mosaic className="absolute inset-0" {...MOSAIC_COLORS} pixelSize={pixelSize} borderIntensity={0.7} waveIntensity={waveIntensity} waveWidth={1.4} speed={0.45} quality="medium" />
-        </Suspense>
+        </SafeSuspense>
       ) : (
         <div
           className="absolute inset-0 opacity-70"

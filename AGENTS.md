@@ -26,7 +26,8 @@
 - Portfolio pages use HiringCTA while commercial pages retain AvailabilityCTA; this isolates hiring contact from commercial offers.
 - /work and next-project links show only `listed !== false`, non-coming-soon projects; unlisted case studies keep live routes, so old links still work.
 - Portfolio images live under public/images with lowercase-kebab names, at most 1600px wide, and their pixel sizes are recorded in src/data/imageDimensions.ts for <img> width/height; regenerate that map after adding or resizing images so layout space stays reserved.
-- Pages are lazy-loaded route chunks in App.tsx while layouts, LegacyRedirect and NotFound stay eager; this keeps the first download small.
+- App.tsx imports every sitemap-URL page statically (entry bundle) and splits only gated, client-private, tool and very large pages via lazyWithRetry (src/lib/lazyRetry.ts); crawlers that skip a secondary chunk must still render indexable pages, and the backend client stays out of the entry.
+- Decorative lazy components use lazyWithRetry inside SafeSuspense, and layouts wrap <Outlet /> in RouteErrorBoundary; a failed chunk degrades to the static fallback or an in-layout message, never the root error screen.
 - Portfolio pages do not link to /services (the Skills expertise list is intentionally plain text, not links); the only cross-link is from the services footer back to the portfolio, so recruiters are not sent into the Lacuna Digital services site.
 - Case studies share src/components/case-study/CaseLayout.tsx and CaseImage and follow one seven-stage story order; data-driven pages place images by `stage`/`with` in projects.ts and the next project follows /work order via src/data/caseStudies.ts to avoid per-project layout hacks.
 - The services Hub is a cropped, aspect-reserved lazy Hairline iframe; keep kernel/bench blocks, token pink, themes, controls, reduced motion; no npm.

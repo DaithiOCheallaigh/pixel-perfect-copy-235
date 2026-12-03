@@ -4,9 +4,11 @@ import SectionLabel from "../components/SectionLabel";
 import HiringCTA from "../components/HiringCTA";
 import { ShineBorder } from "../components/ui/shine-border";
 import { SearchNormal1, Calendar, Bezier, TaskSquare, Code1, Chart2 } from "iconsax-react";
-import { type ReactNode, lazy, Suspense, useSyncExternalStore } from "react";
+import { type ReactNode, useSyncExternalStore } from "react";
+import { SafeSuspense } from "@/components/SafeSuspense";
+import { lazyWithRetry } from "@/lib/lazyRetry";
 
-const BlurHighlight = lazy(() => import("@/components/react-bits/blur-highlight"));
+const BlurHighlight = lazyWithRetry(() => import("@/components/react-bits/blur-highlight"));
 
 const INTRO: { text: string; bits: string[] }[] = [
   { text: "I'm a senior product designer based in Dublin with over 10 years of experience across SaaS platforms, native apps and design systems.", bits: ["over 10 years", "design systems"] },
@@ -51,7 +53,7 @@ const AboutIntro = () => {
           {reduced ? (
             <StaticIntro {...p} />
           ) : (
-            <Suspense fallback={p.text}>
+            <SafeSuspense fallback={p.text} name="BlurHighlight">
               <BlurHighlight
                 highlightedBits={p.bits}
                 highlightColor="hsl(var(--primary))"
@@ -63,7 +65,7 @@ const AboutIntro = () => {
               >
                 {p.text}
               </BlurHighlight>
-            </Suspense>
+            </SafeSuspense>
           )}
         </p>
       ))}

@@ -1,4 +1,6 @@
-import { useEffect, useState, lazy, Suspense } from "react";
+import { useEffect, useState } from "react";
+import { SafeSuspense } from "@/components/SafeSuspense";
+import { lazyWithRetry } from "@/lib/lazyRetry";
 import { useParams } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import ShowcaseInterestBar from "@/components/showcase/ShowcaseInterestBar";
@@ -10,9 +12,9 @@ import { fitDescription } from "@/lib/seoDescription";
 
 // Registry of showcase mockup components by slug
 const MOCKUP_REGISTRY: Record<string, React.LazyExoticComponent<React.ComponentType>> = {
-  "niall-keady": lazy(() => import("@/components/showcase/mockups/NiallKeadyShowcase")),
-  "dc-woodworks": lazy(() => import("@/components/showcase/mockups/DCWoodworksShowcase")),
-  "tpi-ai-hub": lazy(() => import("@/components/showcase/mockups/TPIAIHubShowcase")),
+  "niall-keady": lazyWithRetry(() => import("@/components/showcase/mockups/NiallKeadyShowcase")),
+  "dc-woodworks": lazyWithRetry(() => import("@/components/showcase/mockups/DCWoodworksShowcase")),
+  "tpi-ai-hub": lazyWithRetry(() => import("@/components/showcase/mockups/TPIAIHubShowcase")),
 };
 
 interface ShowcaseEntry {
@@ -101,13 +103,13 @@ const ShowcasePage = () => {
     <div className={`min-h-screen bg-background ${slug !== "dc-woodworks" ? "pb-24" : ""}`}>
       <SEO title={entry.business_name} description={fitDescription(`A private website concept prepared by Lacuna Digital for ${entry.business_name}.`, "Have a look through the design and let us know if you would like to take it further.")} noindex />
       {MockupComponent ? (
-        <Suspense fallback={
+        <SafeSuspense name="ShowcaseMockup" fallback={
           <div className="flex items-center justify-center min-h-[60vh]">
             <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
           </div>
         }>
           <MockupComponent />
-        </Suspense>
+        </SafeSuspense>
       ) : (
         <div className="flex items-center justify-center min-h-[60vh] text-muted-foreground">
           <p className="text-lg">Showcase content for <strong>{entry.business_name}</strong></p>

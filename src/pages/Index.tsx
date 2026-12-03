@@ -1,4 +1,6 @@
-import { lazy, Suspense, useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
+import { SafeSuspense } from "@/components/SafeSuspense";
+import { lazyWithRetry } from "@/lib/lazyRetry";
 import { Link, useNavigate } from "react-router-dom";
 import { imgDims } from "@/data/imageDimensions";
 import { motion } from "framer-motion";
@@ -10,8 +12,8 @@ import { ShineBorder } from "../components/ui/shine-border";
 import { SEO } from "../components/SEO";
 import { CvDownloadButton } from "@/components/CvDownloadGate";
 
-const VaporType = lazy(() => import("@/components/react-bits/vapor-type"));
-const HoverPreview = lazy(() => import("@/components/react-bits/hover-preview"));
+const VaporType = lazyWithRetry(() => import("@/components/react-bits/vapor-type"));
+const HoverPreview = lazyWithRetry(() => import("@/components/react-bits/hover-preview"));
 const HERO_TITLE = "Senior product designer for complex products";
 const HERO_CLASS = "mb-8 text-5xl font-black tracking-[-0.04em] leading-[0.9] text-foreground md:text-7xl";
 
@@ -114,7 +116,7 @@ const HeroIntro = () => {
   const navigate = useNavigate();
   if (!ready) return <PlainHeroIntro />;
   return (
-    <Suspense fallback={<PlainHeroIntro />}>
+    <SafeSuspense fallback={<PlainHeroIntro />} name="HoverPreview">
       <HoverPreview
         content="Over 10 years designing SaaS platforms, mobile apps and design systems. Most recently {0}, {1}, and {2}."
         targets={HERO_TARGETS.map((t) => ({ text: t.text, imageUrl: t.image, linkUrl: t.to, altText: t.alt }))}
@@ -125,7 +127,7 @@ const HeroIntro = () => {
         imageBorderRadius="0.5rem"
         targetClassName={TARGET_CLASS}
       />
-    </Suspense>
+    </SafeSuspense>
   );
 };
 
@@ -139,7 +141,7 @@ const Index = () => {
         <div className="pointer-events-none absolute inset-0 grid-background opacity-50" />
 
         <div className="relative mx-auto flex min-h-[calc(100vh-8rem)] max-w-5xl flex-col items-center justify-center text-center">
-          <Suspense fallback={<h1 className={HERO_CLASS}>{HERO_TITLE}</h1>}>
+          <SafeSuspense fallback={<h1 className={HERO_CLASS}>{HERO_TITLE}</h1>} name="VaporType">
             <VaporType
               words={[HERO_TITLE]}
               as="h1"
@@ -147,7 +149,7 @@ const Index = () => {
               vaporColor={isDark ? "#FE8FB5" : "hsl(310 60% 50%)"}
               hold={6}
             />
-          </Suspense>
+          </SafeSuspense>
 
           <motion.div
             className="mx-auto mb-10 max-w-2xl text-lg leading-[1.75] tracking-[-0.01em] text-muted-foreground md:text-xl"
