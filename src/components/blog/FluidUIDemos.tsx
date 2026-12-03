@@ -15,7 +15,7 @@ import { ShineBorder } from "@/components/ui/shine-border";
 import { Switch } from "@/components/ui/switch";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { cn } from "@/lib/utils";
-import { projects, type Project } from "@/data/projects";
+import type { Project } from "@/data/projects";
 
 /*
  * Interactive demos for "8 Principles for Crafting Fluid Interfaces".
@@ -23,7 +23,9 @@ import { projects, type Project } from "@/data/projects";
  * /work and /blog cards) and keeps its controls in the footer strip beside the caption, built
  * from the site's own Button, Switch and ToggleGroup. Demo chrome uses div/span rather than
  * p/h3/ul because the post's .blog-content rules restyle those elements.
- * src/data/blogPosts.tsx imports this file, so the post list below is a small local copy.
+ * src/data/blogPosts.tsx imports this file and the blog pages are in the entry bundle, so the post
+ * list and the /work cards below are both small local copies: that keeps src/data/projects.ts out
+ * of the entry. src/test/fluidDemos.test.ts checks the cards against projects.ts.
  */
 
 /* ─── Shared ─── */
@@ -50,9 +52,41 @@ const POSTS: Post[] = [
   { id: "benefits-digital-agency", title: "The Benefits of Using A Digital Agency", date: "November 19, 2024", readTime: "6 min read", image: "/images/blog/benefits-digital-agency.webp" },
 ];
 
-const WORK = ["spark", "marsh-internal-tooling", "marsh-design-system", "digital-tipping"]
-  .map((id) => projects.find((p) => p.id === id))
-  .filter((p): p is Project => Boolean(p));
+type WorkCardData = Pick<Project, "id" | "title" | "subtitle" | "workDescription" | "tags" | "pillImage">;
+export const WORK_CARDS: WorkCardData[] = [
+  {
+    id: "spark",
+    title: "MedEd Workspace",
+    subtitle: "A self-guided study companion for nursing and health-sciences students, and an LMS-companion for faculty",
+    workDescription: "Contract UI/UX design for a two-sided learning product — student self-study and faculty LMS companion — built on and extended into Elsevier's Leyden design system.",
+    tags: ["Healthcare Education", "Design Systems", "AI Workflow"],
+    pillImage: "/images/work/spark-pill.webp",
+  },
+  {
+    id: "marsh-internal-tooling",
+    title: "Marsh Internal Tooling",
+    subtitle: "Three enterprise internal tools designed and shipped simultaneously",
+    workDescription: "Three enterprise tools designed and shipped in parallel — built on a shared component library and an AI-accelerated design process.",
+    tags: ["Product Design", "Design Systems", "AI Workflow"],
+    pillImage: "/images/work/marsh-core.webp",
+  },
+  {
+    id: "marsh-design-system",
+    title: "Marsh Design System Rebrand",
+    subtitle: "Rebranding an enterprise component library with an AI-first workflow",
+    workDescription: "A full rebrand of the CORE design system — 60+ components updated, documented in Storybook, and shipped to GitHub before the official launch.",
+    tags: ["Design Systems", "Brand Implementation", "AI Workflow"],
+    pillImage: "/images/work/marsh-design-system.webp",
+  },
+  {
+    id: "digital-tipping",
+    title: "Digital Tipping",
+    subtitle: "Enabling tour guides to receive an average tip of $25 through digital tipping",
+    workDescription: "This digital tipping solution enables tour guides to take tips on the go, receiving immediate remittance via their selected payout method.",
+    tags: ["UI/UX", "Project Planning", "Interaction Design", "Analytics"],
+    pillImage: "/images/work/tipping-pill.webp",
+  },
+];
 
 const Demo = ({ children, caption, controls, stage }: { children: ReactNode; caption: string; controls?: ReactNode; stage?: string }) => (
   <div className="my-12 overflow-hidden rounded-2xl border border-border bg-card/60 backdrop-blur-sm">
@@ -122,7 +156,7 @@ const useInViewOnce = () => {
 };
 
 /* ─── Real site pieces, as they render on /work and /blog ─── */
-const WorkCard = ({ project, compact = false }: { project: Project; compact?: boolean }) => (
+const WorkCard = ({ project, compact = false }: { project: WorkCardData; compact?: boolean }) => (
   <div className="group relative flex h-full flex-col overflow-hidden rounded-xl border border-border bg-card">
     <ShineBorder shineColor={SHINE} />
     <div className={cn("overflow-hidden rounded-t-lg bg-card", compact ? "aspect-video" : "aspect-[4/3]")}>
@@ -294,7 +328,7 @@ export const InterruptibleDemo = () => {
 
 /* ─── 3. Direct manipulation: a /work card you can throw ─── */
 export const DraggableCard = () => {
-  const project = WORK.find((p) => p.id === "digital-tipping") ?? WORK[0] ?? projects[0];
+  const project = WORK_CARDS.find((p) => p.id === "digital-tipping") ?? WORK_CARDS[0];
   const [stageRef, stageWidth] = useWidth();
   const x = useMotionValue(0);
   const y = useMotionValue(0);
@@ -492,7 +526,7 @@ export const StaggeredGrid = () => {
       }
     >
       <div key={run} ref={gridRef} className="grid w-full grid-cols-2 gap-3 sm:grid-cols-4">
-        {WORK.map((project, i) => (
+        {WORK_CARDS.map((project, i) => (
           <motion.div
             key={project.id}
             initial={{ opacity: 0, y: reduced ? 0 : 20 }}
