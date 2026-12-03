@@ -114,7 +114,6 @@ export interface CaseImageEntry {
 export const projects: Project[] = [
   {
     id: "spark",
-    listed: false,
     tools: ["claude","figma:Figma (incl. MCP)","confluence","jira"],
     title: "MedEd Workspace",
     subtitle: "A self-guided study companion for nursing and health-sciences students, and an LMS-companion for faculty",

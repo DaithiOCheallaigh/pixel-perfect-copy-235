@@ -87,6 +87,7 @@ ${careTerms.minimums}. ${careTerms.annualPrepay}. ${careTerms.exit}
 
 - [Marsh Design System](${BASE_URL}/work/marsh-design-system)
 - [Marsh Internal Tooling](${BASE_URL}/work/marsh-internal-tooling)
+- [MedEd Workspace](${BASE_URL}/work/spark): password-protected portfolio case study.
 - [TripAdmit white-label](${BASE_URL}/case/whitelabel)
 - [TipDirect tipping](${BASE_URL}/case/digital-tipping)
 - [AI-assisted reviews](${BASE_URL}/case/ai-reviews)

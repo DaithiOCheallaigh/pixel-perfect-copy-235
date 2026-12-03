@@ -7,11 +7,11 @@ import { SEO } from "../components/SEO";
 const focusAreas = [
   {
     title: "End-to-end product design",
-    desc: "Discovery, flows, UI and iteration for web and native apps. Recent: three enterprise tools for Marsh, shipped in parallel on a shared design system.",
+    desc: "Discovery, flows, UI and iteration for web and native apps. Recent: a two-sided learning product for Elsevier and three enterprise tools for Marsh.",
   },
   {
     title: "Design systems",
-    desc: "Token-based component libraries designed in Figma and documented in Storybook. Built CORE for Marsh and rebranded it across 60+ components.",
+    desc: "Token-based component libraries designed in Figma and documented in Storybook. Built CORE for Marsh and extended Elsevier's Leyden system.",
   },
   {
     title: "Prototyping & AI-assisted workflow",

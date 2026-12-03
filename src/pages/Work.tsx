@@ -76,7 +76,7 @@ const Work = () => {
   const [showMore, setShowMore] = useState(false);
   return (
   <main className="pt-24">
-    <SEO title="Work" description="Product design case studies by Dave Kelly: enterprise tools and design systems for Marsh, and TipDirect consumer apps." />
+    <SEO title="Work" description="Product design case studies by Dave Kelly: enterprise tools and design systems for Marsh, healthcare education for Elsevier, and TipDirect consumer apps." />
     <section className="px-6 py-24 md:px-12 lg:px-24">
       <div className="mx-auto max-w-7xl">
         <ScrollReveal>
@@ -85,7 +85,7 @@ const Work = () => {
             My Work
           </h1>
           <p className="mb-16 max-w-xl text-lg text-muted-foreground">
-            Enterprise tools and design systems for Marsh, and the TipDirect tipping platform from first sketch to 10,000 daily users.
+            Enterprise tools and design systems for Marsh, healthcare education for Elsevier, and the TipDirect tipping platform from first sketch to 10,000 daily users.
           </p>
         </ScrollReveal>
 

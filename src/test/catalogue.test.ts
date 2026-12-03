@@ -6,12 +6,7 @@ const listed = projects.filter((p) => p.listed !== false && !p.comingSoon).map((
 
 describe("portfolio catalogue", () => {
   it("lists /work projects in the agreed order", () => {
-    expect(listed).toEqual(["marsh-internal-tooling", "marsh-design-system", "ai-reviews", "digital-tipping", "admin-dashboard", "tipdirect-app", "whitelabel"]);
-  });
-
-  it("keeps the MedEd Workspace case study unlisted for now", () => {
-    const spark = projects.find((p) => p.id === "spark");
-    expect(spark?.listed).toBe(false);
+    expect(listed).toEqual(["spark", "marsh-internal-tooling", "marsh-design-system", "ai-reviews", "digital-tipping", "admin-dashboard", "tipdirect-app", "whitelabel"]);
   });
 
   it("keeps unlisted case studies in the catalogue so their routes work", () => {
