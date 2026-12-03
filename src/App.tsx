@@ -11,27 +11,29 @@ import ServicesLayout from "./components/layouts/ServicesLayout";
 import { routeTable, type RouteDef } from "./routing/routeTable";
 import { lazyWithRetry, reloadOnceForChunkError } from "./lib/lazyRetry";
 
-// Pages that serve a sitemap URL ship in the entry bundle: a crawler that skips a secondary chunk still renders them.
+// Sitemap pages under /services, the homepage, AI design process and blog ship in the entry bundle.
 import Index from "./pages/Index";
-import Work from "./pages/Work";
-import About from "./pages/About";
-import Skills from "./pages/Skills";
 import Blog from "./pages/Blog";
-import CaseStudy from "./pages/CaseStudy";
 import ServicePage from "./pages/ServicePage";
 import WebDesignServices from "./pages/WebDesignServices";
 import AIDesignProcess from "./pages/AIDesignProcess";
 import Terms from "./pages/Terms";
 import BlogPost from "./pages/BlogPost";
 import StartProject from "./pages/StartProject";
-import MarshInternalTooling from "./pages/MarshInternalTooling";
-import MarshDesignSystem from "./pages/MarshDesignSystem";
-import Sitemap from "./pages/Sitemap";
 import Services from "./pages/Services";
 import IndustryLanding from "./pages/IndustryLanding";
 import GetStarted from "./pages/GetStarted";
 import Refer from "./pages/Refer";
 import ServicesNotFound from "./pages/ServicesNotFound";
+
+// Portfolio pages use retryable chunks; their layout provides the in-layout error fallback.
+const Work = lazyWithRetry(() => import("./pages/Work"));
+const About = lazyWithRetry(() => import("./pages/About"));
+const Skills = lazyWithRetry(() => import("./pages/Skills"));
+const CaseStudy = lazyWithRetry(() => import("./pages/CaseStudy"));
+const MarshInternalTooling = lazyWithRetry(() => import("./pages/MarshInternalTooling"));
+const MarshDesignSystem = lazyWithRetry(() => import("./pages/MarshDesignSystem"));
+const Sitemap = lazyWithRetry(() => import("./pages/Sitemap"));
 
 // Gated, client-private, tool and very large pages stay split (several import the backend client), with retries.
 const SparkCaseStudy = lazyWithRetry(() => import("./pages/SparkCaseStudy"));
