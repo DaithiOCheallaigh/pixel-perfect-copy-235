@@ -6,10 +6,11 @@ import AvailabilityCTA from "../components/AvailabilityCTA";
 import { ShineBorder } from "../components/ui/shine-border";
 import { blogPosts } from "../data/blogPosts";
 import { SEO } from "../components/SEO";
+import { blogIndexMeta } from "@/data/blogRouteMeta";
 
 const Blog = () => (
   <main className="pt-24">
-    <SEO title="Blog" description="Writing by Dave Kelly on product design, fluid interfaces, design systems, AI-assisted design workflows and how the role of the designer is changing in 2026 and 2027." />
+    <SEO {...blogIndexMeta} />
     <section className="px-6 py-24 md:px-12 lg:px-24">
       <div className="mx-auto max-w-7xl">
         <ScrollReveal>

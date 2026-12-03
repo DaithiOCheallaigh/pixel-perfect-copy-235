@@ -59,27 +59,44 @@ const StartProject = () => {
   const reducedMotion = useReducedMotion();
   const { toast } = useToast();
   // Package chosen on /services: IDs only, re-priced from the catalogue here.
-  const [selectedIds, setSelectedIds] = useState<string[]>(() => {
+  // State starts empty so the prerendered page and its hydration match; the mount effect below restores it from storage.
+  const [selectedIds, setSelectedIds] = useState<string[]>([]);
+  const [businessPages, setBusinessPages] = useState<number>(BUSINESS_BASE_PAGES);
+  // A code queued by the welcome-offer popup is typed in on arrival instead of being pre-filled.
+  const pendingReveal = useRef<string | undefined>(undefined);
+  const [discountReveal, setDiscountReveal] = useState<DiscountReveal | undefined>(undefined);
+  const [discountInput, setDiscountInput] = useState<string>("");
+  const [restored, setRestored] = useState(false);
+  // Declared before the persistence and welcome-reveal effects: they must see the restored values.
+  useEffect(() => {
+    let ids: string[] = [];
     try {
       const raw = JSON.parse(sessionStorage.getItem(SELECTION_STORAGE_KEY) ?? "[]");
-      return Array.isArray(raw) ? raw.filter((id): id is string => typeof id === "string") : [];
-    } catch { return []; }
-  });
+      if (Array.isArray(raw)) ids = raw.filter((id): id is string => typeof id === "string");
+    } catch { /* storage unavailable or malformed */ }
+    const pages = ids.map((id) => /^business-(\d+)$/.exec(id)).find(Boolean);
+    pendingReveal.current = peekReveal();
+    let code = "";
+    if (!pendingReveal.current) {
+      try { code = sessionStorage.getItem(DISCOUNT_STORAGE_KEY) || readUnlockedCode() || ""; } catch { /* storage unavailable */ }
+    }
+    if (ids.length) setSelectedIds(ids);
+    if (pages) setBusinessPages(Number(pages[1]));
+    if (code) setDiscountInput(code);
+    setRestored(true);
+  }, []);
   useEffect(() => {
-    sessionStorage.setItem(SELECTION_STORAGE_KEY, JSON.stringify(selectedIds));
-  }, [selectedIds]);
+    if (!restored) return;
+    try { sessionStorage.setItem(SELECTION_STORAGE_KEY, JSON.stringify(selectedIds)); } catch { /* storage unavailable */ }
+  }, [restored, selectedIds]);
   const selection = selectionItems(selectedIds.map((id) => ({ id })));
-  // A code queued by the welcome-offer popup is typed in on arrival instead of being pre-filled.
-  const pendingReveal = useRef<string | undefined>(peekReveal());
-  const [discountReveal, setDiscountReveal] = useState<DiscountReveal | undefined>(undefined);
-  const [discountInput, setDiscountInput] = useState<string>(() => {
-    if (pendingReveal.current) return "";
-    try { return sessionStorage.getItem(DISCOUNT_STORAGE_KEY) || readUnlockedCode() || ""; } catch { return ""; }
-  });
   useEffect(() => {
-    if (discountInput) sessionStorage.setItem(DISCOUNT_STORAGE_KEY, discountInput);
-    else sessionStorage.removeItem(DISCOUNT_STORAGE_KEY);
-  }, [discountInput]);
+    if (!restored) return;
+    try {
+      if (discountInput) sessionStorage.setItem(DISCOUNT_STORAGE_KEY, discountInput);
+      else sessionStorage.removeItem(DISCOUNT_STORAGE_KEY);
+    } catch { /* storage unavailable */ }
+  }, [restored, discountInput]);
   const discount = findDiscountCode(discountInput);
   const totals = selectionTotalsWithDiscount(selection, discountInput);
   const aftercareOptions = [
@@ -93,10 +110,6 @@ const StartProject = () => {
     });
   };
   const isWebsiteId = (id: string) => tiers.some((t) => t.id === id) || /^business-\d+$/.test(id);
-  const [businessPages, setBusinessPages] = useState<number>(() => {
-    const m = selectedIds.map((id) => /^business-(\d+)$/.exec(id)).find(Boolean);
-    return m ? Number(m[1]) : BUSINESS_BASE_PAGES;
-  });
   const websiteId = selectedIds.find(isWebsiteId);
   const websiteOptions = tiers.map((t) => {
     if (t.id === "business") {

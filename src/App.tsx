@@ -3,7 +3,7 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, useLocation, useRoutes, type RouteObject } from "react-router-dom";
-import { useEffect, Component, Suspense, type ReactNode, type ErrorInfo } from "react";
+import { useEffect, useRef, Component, Suspense, type ReactNode, type ErrorInfo } from "react";
 import NotFound from "./pages/NotFound";
 import LegacyRedirect from "./components/LegacyRedirect";
 import PortfolioLayout from "./components/layouts/PortfolioLayout";
@@ -118,13 +118,17 @@ const GlobalErrorListeners = () => {
 
 const ScrollToTop = () => {
   const { pathname, hash } = useLocation();
+  const firstMount = useRef(true);
   useEffect(() => {
+    // A prerendered page may already have been scrolled by the visitor before hydration: only later navigations go to the top.
+    const isFirst = firstMount.current;
+    firstMount.current = false;
     if (hash) {
       setTimeout(() => {
         const el = document.querySelector(hash);
         el?.scrollIntoView({ behavior: "smooth" });
       }, 100);
-    } else {
+    } else if (!isFirst) {
       window.scrollTo(0, 0);
     }
   }, [pathname, hash]);
@@ -196,22 +200,33 @@ const AppRoutes = () => useRoutes(routes);
 // Blank page-coloured placeholder while a route chunk loads (no intro loader animation).
 const RouteFallback = () => <div className="min-h-screen bg-background" aria-busy="true" />;
 
-const App = () => (
+// Split so the prerender entry (src/prerender/entry.tsx) can swap BrowserRouter for a static router around the same tree.
+export const AppProviders = ({ children }: { children: ReactNode }) => (
   <QueryClientProvider client={queryClient}>
     <TooltipProvider>
       <Toaster />
       <Sonner />
       <GlobalErrorListeners />
-      <AppErrorBoundary>
-        <BrowserRouter>
-          <ScrollToTop />
-          <Suspense fallback={<RouteFallback />}>
-            <AppRoutes />
-          </Suspense>
-        </BrowserRouter>
-      </AppErrorBoundary>
+      <AppErrorBoundary>{children}</AppErrorBoundary>
     </TooltipProvider>
   </QueryClientProvider>
+);
+
+export const AppRouted = () => (
+  <>
+    <ScrollToTop />
+    <Suspense fallback={<RouteFallback />}>
+      <AppRoutes />
+    </Suspense>
+  </>
+);
+
+const App = () => (
+  <AppProviders>
+    <BrowserRouter>
+      <AppRouted />
+    </BrowserRouter>
+  </AppProviders>
 );
 
 export default App;

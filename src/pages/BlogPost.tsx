@@ -11,7 +11,7 @@ import SectionLabel from "../components/SectionLabel";
 import AvailabilityCTA from "../components/AvailabilityCTA";
 import { blogPosts } from "../data/blogPosts";
 import { SEO } from "../components/SEO";
-import { fitDescription } from "@/lib/seoDescription";
+import { blogPostMeta } from "@/data/blogRouteMeta";
 
 const BlogPost = () => {
   const { id } = useParams<{ id: string }>();
@@ -68,39 +68,7 @@ const BlogPost = () => {
 
   return (
     <main className={`pt-24${barVisible ? " pb-24 sm:pb-20" : ""}`}>
-      <SEO
-        title={post.title}
-        description={fitDescription(post.excerpt, "Written by Dave Kelly, senior product designer in Dublin.")}
-        image={`https://www.lacunadigital.io${post.image}`}
-        type="article"
-        jsonLd={{
-          "@context": "https://schema.org",
-          "@type": "BlogPosting",
-          headline: post.title,
-          description: post.excerpt,
-          image: `https://www.lacunadigital.io${post.image}`,
-          datePublished: post.dateISO,
-          dateModified: post.dateISO,
-          author: { "@type": "Person", name: "Dave Kelly" },
-          publisher: {
-            "@type": "Organization",
-            name: "Lacuna Digital",
-            logo: { "@type": "ImageObject", url: "https://www.lacunadigital.io/favicon.png" },
-          },
-          mainEntityOfPage: `https://www.lacunadigital.io/blog/${post.id}`,
-          ...(post.audio
-            ? {
-                audio: {
-                  "@type": "AudioObject",
-                  name: `${post.title} (audio version)`,
-                  contentUrl: `https://www.lacunadigital.io${post.audio.src}`,
-                  encodingFormat: post.audio.mimeType ?? "audio/mpeg",
-                  duration: `PT${Math.floor(post.audio.durationSeconds / 60)}M${post.audio.durationSeconds % 60}S`,
-                },
-              }
-            : {}),
-        }}
-      />
+      <SEO {...blogPostMeta(post)} />
       <article className="px-6 md:px-12 lg:px-24">
         {/* ─── Header ─── */}
         <div className="mx-auto max-w-3xl pb-8 pt-12">

@@ -49,7 +49,7 @@ export function renderShell(indexHtml: string, pathname: string, meta: RouteMeta
     `<meta name="description" content="${esc(meta.description)}" />`,
     `<meta name="robots" content="index,follow" />`,
     `<link rel="canonical" href="${esc(url)}" data-shell="true" />`,
-    `<meta property="og:type" content="website" />`,
+    `<meta property="og:type" content="${meta.type ?? "website"}" />`,
     `<meta property="og:site_name" content="Lacuna Digital" />`,
     `<meta property="og:title" content="${esc(title)}" />`,
     `<meta property="og:description" content="${esc(meta.description)}" />`,
@@ -66,4 +66,16 @@ export function renderShell(indexHtml: string, pathname: string, meta: RouteMeta
 
   html = html.replace(/<\/head>/i, `${head}\n  </head>`);
   return html;
+}
+
+const ROOT_PLACEHOLDER = '<div id="root"></div>';
+// framer-motion writes its initial state (opacity 0, translated header) inline; without JS nothing animates it in.
+const NOSCRIPT_STYLE = '<noscript><style>#root [style*="opacity"]{opacity:1!important}#root [style*="transform"]{transform:none!important}</style></noscript>';
+
+/** Puts prerendered markup inside #root (no whitespace added, so hydration matches) and adds the no-JS visibility style. */
+export function withBody(html: string, markup: string): string {
+  const parts = html.split(ROOT_PLACEHOLDER);
+  if (parts.length !== 2) throw new Error(`withBody: expected exactly one ${ROOT_PLACEHOLDER}, found ${parts.length - 1}`);
+  if (!/<\/head>/i.test(parts[0])) throw new Error("withBody: no </head> before #root");
+  return `${parts[0].replace(/<\/head>/i, `${NOSCRIPT_STYLE}</head>`)}<div id="root">${markup}</div>${parts[1]}`;
 }
