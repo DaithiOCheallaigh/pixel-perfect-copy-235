@@ -7,7 +7,7 @@ import { motion } from "framer-motion";
 import { LockKeyhole } from "lucide-react";
 import ScrollReveal from "../components/ScrollReveal";
 import HiringCTA from "../components/HiringCTA";
-import { caseStudyPath } from "../data/caseStudies";
+import { caseStudyPath } from "@/data/caseStudyPath";
 import { ShineBorder } from "../components/ui/shine-border";
 import { SEO } from "../components/SEO";
 import { CvDownloadButton } from "@/components/CvDownloadGate";

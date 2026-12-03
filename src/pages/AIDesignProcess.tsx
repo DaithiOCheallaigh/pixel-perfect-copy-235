@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { PortfolioSEO as SEO } from "../components/PortfolioSEO";
 import { GlowingStarsBackgroundCard } from "@/components/ui/glowing-stars";
 import { Cpu } from "iconsax-react";
-import { Plug, Loupe, Riffle, Exploded, Laptop, Branches, Plot } from "@lucasmarkes/hairline/react";
+import { Plug, Loupe, Riffle, Exploded, Laptop, Branches, Plot } from "@/components/hairline/LazyFigures";
 import type { HairlineProps } from "@lucasmarkes/hairline/react";
 import type { ComponentType } from "react";
 import ScrollReveal from "@/components/ScrollReveal";

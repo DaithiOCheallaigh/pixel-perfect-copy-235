@@ -35,3 +35,4 @@
 - MedEd components pages derive from src/data/sparkComponents.ts, sit behind the Spark gate and use only scoped --sc-* tokens.
 - The package builder has no step labels, sits above SocialProof, and shows no care terms; edits are quoted per job in services copy.
 - Entry-bundle modules (blog demos included) keep small local copies of project card data, guarded by a test against projects.ts, instead of importing src/data/projects; this keeps case-study content out of the entry.
+- Entry-bundle pages import `caseStudyPath` from the import-free src/data/caseStudyPath.ts (caseStudies.ts re-exports it and holds getNextProject), and take Hairline figures from src/components/hairline/LazyFigures.tsx (lazyWithRetry + SafeSuspense, 5:4 placeholder), never from the package directly; this keeps projects.ts and Hairline out of the entry.
