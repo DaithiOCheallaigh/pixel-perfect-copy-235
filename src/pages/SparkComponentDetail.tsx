@@ -7,12 +7,14 @@ import HiringCTA from "../components/HiringCTA";
 import { Stage } from "../components/spark-components/Stage";
 import ToolRail from "../components/spark-components/ToolRail";
 import RecordFlow from "../components/spark-components/RecordFlow";
+import AskCoach from "../components/spark-components/AskCoach";
 import { getSparkComponent, nextSparkComponent, type SparkComponentId } from "../data/sparkComponents";
 import NotFound from "./NotFound";
 
 const stages: Record<SparkComponentId, ComponentType> = {
   "tool-rail": ToolRail,
   "record-flow": RecordFlow,
+  "ask-coach": AskCoach,
 };
 
 export default function SparkComponentDetail() {
