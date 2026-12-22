@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState, type ComponentType, type 
 import { useReducedMotion } from "framer-motion";
 import ToolRail, { tools } from "./ToolRail";
 import { Recorder, AUTO_TITLE, type Note } from "./RecordFlow";
+import { CoachPrompt } from "./AskCoach";
 import type { SparkComponentId } from "../../data/sparkComponents";
 import "./spark-components.css";
 
@@ -71,9 +72,23 @@ const RecorderThumb = ({ live }: { live: boolean }) => {
   );
 };
 
+const thumbQuestion = "Squamous cell vs adenocarcinoma";
+
+const CoachThumb = ({ live }: { live: boolean }) => {
+  const n = useTick(live, 90);
+  return (
+    <Fit w={0.92} h={0.86}>
+      <div className="sc-coach" style={{ width: 640, height: "auto" }}>
+        <CoachPrompt preview={live ? thumbQuestion.slice(0, n % (thumbQuestion.length + 20)) : ""} />
+      </div>
+    </Fit>
+  );
+};
+
 export const thumbs: Record<SparkComponentId, ComponentType<{ live: boolean }>> = {
   "tool-rail": RailThumb,
   "record-flow": RecorderThumb,
+  "ask-coach": CoachThumb,
 };
 
 /** Light-theme preview for a card; static unless `live` (hover/focus, never under reduced motion). */
