@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { SEO } from "@/components/SEO";
 import ScrollReveal from "../components/ScrollReveal";
 import { CaseBlock, CaseHero, CaseSection, CardGrid, NextProject, Prose, Reflection, ToolsList } from "../components/case-study/CaseLayout";
+import { ProcessSlider, type ProcessStep } from "../components/case-study/ProcessSlider";
 import HiringCTA from "../components/HiringCTA";
 import { ComponentCard, FeatureCard } from "../components/spark-components/SubpageCard";
 import walkthroughVideo from "../assets/spark-walkthrough.mp4.asset.json";
@@ -32,41 +33,48 @@ const roleBreakdown = [
   },
 ];
 
-const processSteps = [
+const processSteps: ProcessStep[] = [
   {
     num: "01",
     title: "Rapid Prototyping with Claude",
     text: "Used Claude to move from concept to testable interaction quickly, rather than starting from static comps.",
+    figure: "sketch",
   },
   {
     num: "02",
     title: "Dev-Ready Files via Figma MCP",
     text: "Used Figma's MCP integration to produce robust, developer-ready files that reduced ambiguity in handoff.",
+    figure: "handoff",
   },
   {
     num: "03",
     title: "Cross-Team Design Collaboration",
     text: "Worked within a large, cross-team design model: regular design critiques ('design pits'), peer feedback, and quick iterative cycles rather than long solo design passes.",
+    figure: "pit",
   },
   {
     num: "04",
     title: "Multi-Squad Delivery",
     text: "Supported multiple development squads concurrently, continuously supplying ready-to-build design files rather than working to a single team's cadence.",
+    figure: "lanes",
   },
   {
     num: "05",
     title: "Process & Documentation Ownership",
     text: "Took ownership of workflow and feature documentation in Confluence and Jira, keeping design decisions and specs traceable across teams.",
+    figure: "binders",
   },
   {
     num: "06",
     title: "Spec-Driven Design (SDD)",
     text: "Helped pioneer a spec-driven design process that narrows the gap between design and development, working directly with front-end (.js) component libraries to hand off components engineers could drop straight into the front end — blurring the traditional design/dev handoff line.",
+    figure: "sockets",
   },
   {
     num: "07",
     title: "Building a Workbench Tool",
     text: "Built an internal 'workbench' tool to speed up rapid design-and-development cycles by leveraging AI, cutting the loop time between idea, prototype, and dev-ready output.",
+    figure: "workbench",
   },
 ];
 
@@ -203,7 +211,7 @@ const SparkCaseStudy = () => {
 
       <CaseSection label="Build, Test & Launch">
         <CaseBlock title="Process & ways of working">
-          <CardGrid items={processSteps.map((p) => ({ eyebrow: p.num, title: p.title, desc: p.text }))} />
+          <ProcessSlider steps={processSteps} label="Process and ways of working" />
         </CaseBlock>
       </CaseSection>
 
