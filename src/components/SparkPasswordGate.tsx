@@ -12,7 +12,7 @@ import { projects } from '@/data/projects';
 
 const sparkProject = projects.find(p => p.id === 'spark');
 const timeline = sparkProject?.timeline;
-const eyebrow = `Elsevier · Contract UI/UX Designer · ${timeline && /\d/.test(timeline) ? timeline : '2025–2026'}`;
+const eyebrow = `Elsevier · Contract UI/UX Designer · ${timeline}`;
 const tags = ['Healthcare Education', 'Design Systems', 'AI Workflow'];
 const inside = [
   'Narrated 3-minute walkthrough of the student and faculty experiences',
