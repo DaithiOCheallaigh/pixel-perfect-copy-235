@@ -79,7 +79,7 @@ export const routeTable: RouteDef[] = [
     { id: "home", path: "/" },
     { id: "work", path: "/work" },
     { id: "spark-work", path: "/work/spark" },
-    { id: "spark-features", path: "/work/spark/features", redirectTo: "/work/spark" },
+    { id: "spark-features", path: "/work/spark/features" },
     { id: "spark-feature", path: "/work/spark/features/:slug" },
     { id: "spark-components", path: "/work/spark/components" },
     { id: "spark-component", path: "/work/spark/components/:slug" },

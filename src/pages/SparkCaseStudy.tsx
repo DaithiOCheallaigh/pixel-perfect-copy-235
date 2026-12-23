@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { SEO } from "@/components/SEO";
 import ScrollReveal from "../components/ScrollReveal";
 import { CaseBlock, CaseHero, CaseSection, CardGrid, NextProject, Prose, Reflection, ToolsList } from "../components/case-study/CaseLayout";
@@ -153,19 +154,19 @@ const SparkCaseStudy = () => {
       </CaseSection>
 
       <CaseSection label="The Solution">
-        <div id="features" className="scroll-mt-28">
-          <CaseBlock title="Features">
-            <Prose text="Three features I designed end to end. Each has its own page with the screens and what students can do there." />
-            <div className="mt-8 grid gap-5 sm:grid-cols-2 md:gap-6 lg:grid-cols-3">
-              {sparkFeatures.map((f) => <FeatureCard key={f.id} feature={f} />)}
-            </div>
-          </CaseBlock>
-        </div>
+        <CaseBlock title="Features">
+          <Prose text="Three features I designed end to end. Each has its own page with the screens and what students can do there." />
+          <div className="mt-8 grid gap-5 sm:grid-cols-2 md:gap-6 lg:grid-cols-3">
+            {sparkFeatures.map((f) => <FeatureCard key={f.id} feature={f} />)}
+          </div>
+          <Button asChild variant="outline" className="mt-8"><Link to="/work/spark/features">All features →</Link></Button>
+        </CaseBlock>
         <CaseBlock title="Components">
           <Prose text="Smaller pieces lifted out of the product. Each page has a working version you can use, with what it's for and why it works." />
           <div className="mt-8 grid gap-5 sm:grid-cols-2 md:gap-6 lg:grid-cols-3">
             {sparkComponents.map((c) => <ComponentCard key={c.id} component={c} />)}
           </div>
+          <Button asChild variant="outline" className="mt-8"><Link to="/work/spark/components">All components →</Link></Button>
         </CaseBlock>
         <CaseBlock title="Try the prototype">
           <Prose text="The latest student Study page, live and ready to use. Ask the AI Coach a question, follow up, then search or rename your chats. The rest of the page is there for context. It has sample answers on lung cancer, so try “Squamous cell vs adenocarcinoma”. Nothing you type leaves your browser." />

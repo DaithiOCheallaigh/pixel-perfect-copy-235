@@ -1,10 +1,10 @@
 import { Link, useParams } from "react-router-dom";
-import { ChevronRight } from "lucide-react";
 import { SEO } from "@/components/SEO";
 import { Button } from "@/components/ui/button";
 import CaseImage from "../components/CaseImage";
 import CaseStudyVideo from "../components/CaseStudyVideo";
 import { CardGrid, Prose } from "../components/case-study/CaseLayout";
+import SparkBreadcrumb from "../components/spark-components/SparkBreadcrumb";
 import HiringCTA from "../components/HiringCTA";
 import { getSparkFeature, nextSparkFeature } from "../data/sparkFeatures";
 import NotFound from "./NotFound";
@@ -20,15 +20,7 @@ export default function SparkFeatureDetail() {
       <SEO title={`${f.title} · MedEd Workspace`} description={f.purpose} noindex />
       <section className="px-6 pb-24 pt-12 md:px-12 md:pb-32 md:pt-20 lg:px-24">
         <div key={f.id} className="mx-auto max-w-5xl">
-          <nav aria-label="Breadcrumb">
-            <ol className="flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground">
-              <li><Link to="/work/spark" className="transition-colors hover:text-foreground">MedEd Workspace</Link></li>
-              <li aria-hidden="true"><ChevronRight size={14} /></li>
-              <li><Link to="/work/spark#features" className="transition-colors hover:text-foreground">Features</Link></li>
-              <li aria-hidden="true"><ChevronRight size={14} /></li>
-              <li aria-current="page" className="text-foreground">{f.title}</li>
-            </ol>
-          </nav>
+          <SparkBreadcrumb parent={{ to: "/work/spark/features", label: "Features" }} current={f.title} />
           <h1 className="mt-6 text-4xl font-black tracking-tighter md:text-5xl">{f.title}</h1>
           <p className="mt-4 max-w-2xl text-base text-muted-foreground md:text-lg">{f.purpose}</p>
           <CaseStudyVideo src={f.video.src} ariaLabel={f.video.alt} className="mt-10 rounded-2xl md:mt-12" />
@@ -65,7 +57,7 @@ export default function SparkFeatureDetail() {
           )}
 
           <div className="mt-16 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-6 text-sm">
-            <Link to="/work/spark#features" className="text-muted-foreground transition-colors hover:text-foreground">← All features</Link>
+            <Link to="/work/spark/features" className="text-muted-foreground transition-colors hover:text-foreground">← All features</Link>
             <Link to={`/work/spark/features/${next.id}`} className="text-muted-foreground transition-colors hover:text-foreground">Next: {next.title} →</Link>
           </div>
         </div>

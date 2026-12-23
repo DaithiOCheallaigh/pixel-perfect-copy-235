@@ -68,12 +68,13 @@ function ClipPreview({ poster, src, live }: { poster: string; src: string; live:
   );
 }
 
-export const FeatureCard = ({ feature }: { feature: SparkFeatureEntry }) => (
+export const FeatureCard = ({ feature, heading }: { feature: SparkFeatureEntry; heading?: "h2" | "h4" }) => (
   <SubpageCard
     to={`/work/spark/features/${feature.id}`}
     title={feature.title}
     summary={feature.summary}
     cta="Explore feature"
+    heading={heading}
     preview={(live) => <ClipPreview poster={feature.poster} src={feature.video.src} live={live} />}
   />
 );

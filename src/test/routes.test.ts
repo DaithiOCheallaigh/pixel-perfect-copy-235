@@ -79,7 +79,7 @@ describe("route table", () => {
   });
   it.each([
     ["/work/spark", "spark-work"], ["/case/spark", "spark-case"],
-    ["/work/spark/features/ai-coach", "spark-feature"], ["/work/spark/components/ask-coach", "spark-component"], ["/case/ai-reviews", "case-study"],
+    ["/work/spark/features", "spark-features"], ["/work/spark/features/ai-coach", "spark-feature"], ["/work/spark/components/ask-coach", "spark-component"], ["/case/ai-reviews", "case-study"],
     ["/blog/8-principles-fluid-interfaces", "blog-post"],
     ["/", "home"], ["/nope", "not-found"],
   ])("matches portfolio %s as %s", (url, id) => {

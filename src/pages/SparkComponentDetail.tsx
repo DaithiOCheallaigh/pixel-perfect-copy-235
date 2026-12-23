@@ -1,8 +1,8 @@
 import type { ComponentType } from "react";
 import { Link, useParams } from "react-router-dom";
-import { ChevronRight } from "lucide-react";
 import { SEO } from "@/components/SEO";
 import { CardGrid } from "../components/case-study/CaseLayout";
+import SparkBreadcrumb from "../components/spark-components/SparkBreadcrumb";
 import HiringCTA from "../components/HiringCTA";
 import { Stage } from "../components/spark-components/Stage";
 import ToolRail from "../components/spark-components/ToolRail";
@@ -29,15 +29,7 @@ export default function SparkComponentDetail() {
       <SEO title={`${c.title} · MedEd Workspace Components`} description={c.summary} noindex />
       <section className="px-6 pb-24 pt-12 md:px-12 md:pb-32 md:pt-20 lg:px-24">
         <div className="mx-auto max-w-6xl">
-          <nav aria-label="Breadcrumb">
-            <ol className="flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground">
-              <li><Link to="/work/spark" className="transition-colors hover:text-foreground">MedEd Workspace</Link></li>
-              <li aria-hidden="true"><ChevronRight size={14} /></li>
-              <li><Link to="/work/spark/components" className="transition-colors hover:text-foreground">Components</Link></li>
-              <li aria-hidden="true"><ChevronRight size={14} /></li>
-              <li aria-current="page" className="text-foreground">{c.title}</li>
-            </ol>
-          </nav>
+          <SparkBreadcrumb parent={{ to: "/work/spark/components", label: "Components" }} current={c.title} />
           <h1 className="mt-6 text-4xl font-black tracking-tighter md:text-5xl">{c.title}</h1>
           <p className="mt-4 max-w-2xl text-base text-muted-foreground md:text-lg">{c.purpose}</p>
 

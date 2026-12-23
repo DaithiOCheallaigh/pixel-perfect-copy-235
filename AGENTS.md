@@ -32,7 +32,7 @@
 - Case studies share src/components/case-study/CaseLayout.tsx and CaseImage and follow one seven-stage story order; data-driven pages place images by `stage`/`with` in projects.ts and the next project follows /work order via src/data/caseStudies.ts to avoid per-project layout hacks.
 - The services Hub is a cropped, aspect-reserved lazy Hairline iframe; keep kernel/bench blocks, token pink, themes, controls, reduced motion; no npm.
 - React Bits Pro components in src/components/react-bits stay byte-identical and are lazy-loaded; HoverPreview mounts only on idle fine-pointer devices (plain Links otherwise) and BlurHighlight falls back to static marks under reduced motion, keeping the motion package out of first-load chunks.
-- /work/spark shows features and components only as cards linking to sub-pages; feature detail lives in src/data/sparkFeatures.ts and renders at /work/spark/features/:slug behind the Spark gate.
+- /work/spark shows features and components only as cards linking to sub-pages; feature detail lives in src/data/sparkFeatures.ts and renders at /work/spark/features (index) and /work/spark/features/:slug behind the Spark gate.
 - MedEd components pages derive from src/data/sparkComponents.ts, sit behind the Spark gate and use only scoped --sc-* tokens.
 - The package builder has no step labels, sits above SocialProof, and shows no care terms; edits are quoted per job in services copy.
 - Entry-bundle modules (blog demos included) keep small local copies of project card data, guarded by a test against projects.ts, instead of importing src/data/projects; this keeps case-study content out of the entry.
