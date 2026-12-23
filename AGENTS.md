@@ -3,7 +3,7 @@
 - Portfolio hero uses the original React Bits Pro VaporType at src/components/react-bits/vapor-type.tsx, kept byte-identical and lazy-loaded with a static h1 fallback; keeps Three.js out of the home chunk.
 
 - MedEd Workspace's route gate validates the password and signed, expiring access tokens in an edge function; never embed the password or trust a client-only unlock flag; it is a display gate only, so truly sensitive content needs an authorized backend.
-- Keep the supplied MedEd Workspace student prototype unchanged as a public standalone HTML document; mount its iframe eagerly on desktop only (width read synchronously), so it is ready on arrival while phones never download it.
+- The MedEd Workspace prototype on /work/spark is a public standalone HTML document (public/embeds/spark-study-coach.html, the December Study page; the supplied Alpha, spark-student.html, stays unchanged and is no longer embedded); mount its iframe eagerly on desktop only (width read synchronously), so it is ready on arrival while phones never download it.
 - User-supplied HTML animations stay byte-identical in public/embeds and mount as transparent iframes, preserving their theme handling.
 - Lead-form edge functions validate, HTML-escape and send through supabase/functions/_shared/email-utils.ts, and send-service-selection prices services from its own server-side map; client-sent titles and prices are never trusted.
 - New/migrated frontend pricing uses src/data/pricing.ts and its formatters to avoid duplicated prices and inconsistent VAT.
@@ -32,6 +32,7 @@
 - Case studies share src/components/case-study/CaseLayout.tsx and CaseImage and follow one seven-stage story order; data-driven pages place images by `stage`/`with` in projects.ts and the next project follows /work order via src/data/caseStudies.ts to avoid per-project layout hacks.
 - The services Hub is a cropped, aspect-reserved lazy Hairline iframe; keep kernel/bench blocks, token pink, themes, controls, reduced motion; no npm.
 - React Bits Pro components in src/components/react-bits stay byte-identical and are lazy-loaded; HoverPreview mounts only on idle fine-pointer devices (plain Links otherwise) and BlurHighlight falls back to static marks under reduced motion, keeping the motion package out of first-load chunks.
+- /work/spark shows features and components only as cards linking to sub-pages; feature detail lives in src/data/sparkFeatures.ts and renders at /work/spark/features/:slug behind the Spark gate.
 - MedEd components pages derive from src/data/sparkComponents.ts, sit behind the Spark gate and use only scoped --sc-* tokens.
 - The package builder has no step labels, sits above SocialProof, and shows no care terms; edits are quoted per job in services copy.
 - Entry-bundle modules (blog demos included) keep small local copies of project card data, guarded by a test against projects.ts, instead of importing src/data/projects; this keeps case-study content out of the entry.

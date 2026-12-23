@@ -16,8 +16,8 @@ const eyebrow = `Elsevier · Contract UI/UX Designer · ${timeline && /\d/.test(
 const tags = ['Healthcare Education', 'Design Systems', 'AI Workflow'];
 const inside = [
   'Narrated 3-minute walkthrough of the student and faculty experiences',
-  'Feature loops: USMLE study guide, AI coach, exam readiness',
-  'Interactive Alpha prototype you can click through',
+  'Feature pages: USMLE study guide, AI coach, exam readiness',
+  'Interactive Study page prototype and components you can try',
   'Process: spec-driven design, Figma MCP, multi-squad delivery',
 ];
 const poster = '/images/work/spark-walkthrough-poster.jpg';

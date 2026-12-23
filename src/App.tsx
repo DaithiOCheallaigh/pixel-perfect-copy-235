@@ -38,6 +38,7 @@ const Sitemap = lazyWithRetry(() => import("./pages/Sitemap"));
 // Gated, client-private, tool and very large pages stay split (several import the backend client), with retries.
 const SparkCaseStudy = lazyWithRetry(() => import("./pages/SparkCaseStudy"));
 const SparkPasswordGate = lazyWithRetry(() => import("./components/SparkPasswordGate"));
+const SparkFeatureDetail = lazyWithRetry(() => import("./pages/SparkFeatureDetail"));
 const SparkComponents = lazyWithRetry(() => import("./pages/SparkComponents"));
 const SparkComponentDetail = lazyWithRetry(() => import("./pages/SparkComponentDetail"));
 const ProductStudio = lazyWithRetry(() => import("./pages/ProductStudio"));
@@ -169,6 +170,7 @@ const elements: Record<string, ReactNode> = {
   work: <Work />,
   "spark-work": sparkGate,
   "spark-case": sparkGate,
+  "spark-feature": <SparkPasswordGate><SparkFeatureDetail /></SparkPasswordGate>,
   "spark-components": <SparkPasswordGate><SparkComponents /></SparkPasswordGate>,
   "spark-component": <SparkPasswordGate><SparkComponentDetail /></SparkPasswordGate>,
   "case-study": <CaseStudy />,
